@@ -197,20 +197,6 @@ export const endpoints: EndpointDef[] = [
     },
   },
   {
-    name: "tiktok_music_popular",
-    title: "TikTok popular music chart",
-    description: "Get trending/popular TikTok sounds from the Creative Center charts.",
-    path: "/v1/scrape/tiktok/music/popular",
-    params: {
-      page: num("Page number (starts at 1)."),
-      timePeriod: str("Time window, e.g. '7' or '30' days."),
-      rankType: str("Ranking type, e.g. 'popular' or 'surging'."),
-      newOnBoard: boolean("Only return newly charting sounds."),
-      commercialMusic: boolean("Only return commercially licensed music."),
-      countryCode: str("Two-letter country code (e.g. 'US')."),
-    },
-  },
-  {
     name: "tiktok_music_details",
     title: "TikTok music details",
     description: "Get details for a specific TikTok sound by its clip id.",
@@ -230,43 +216,6 @@ export const endpoints: EndpointDef[] = [
     description: "Get currently trending TikTok videos for a region.",
     path: "/v1/scrape/tiktok/trending",
     params: { region: str("Two-letter region code (e.g. 'US').", true), trim: trim() },
-  },
-  {
-    name: "tiktok_creators_popular",
-    title: "TikTok popular creators chart",
-    description: "Get popular TikTok creators from the Creative Center, filterable by follower count and country.",
-    path: "/v1/scrape/tiktok/creators/popular",
-    params: {
-      page: num("Page number (starts at 1)."),
-      sortBy: str("Sort metric, e.g. 'follower' or 'engagement'."),
-      followerCount: str("Follower bucket filter."),
-      creatorCountry: str("Creator country code."),
-      audienceCountry: str("Audience country code."),
-    },
-  },
-  {
-    name: "tiktok_videos_popular",
-    title: "TikTok popular videos chart",
-    description: "Get top-performing TikTok videos from the Creative Center by period and country.",
-    path: "/v1/scrape/tiktok/videos/popular",
-    params: {
-      period: str("Time window in days, e.g. '7' or '30'."),
-      page: num("Page number (starts at 1)."),
-      orderBy: str("Order metric, e.g. 'vv' (views)."),
-      countryCode: str("Two-letter country code."),
-    },
-  },
-  {
-    name: "tiktok_hashtags_popular",
-    title: "TikTok popular hashtags chart",
-    description: "Get trending TikTok hashtags from the Creative Center by period and country.",
-    path: "/v1/scrape/tiktok/hashtags/popular",
-    params: {
-      period: str("Time window in days, e.g. '7' or '30'."),
-      page: num("Page number (starts at 1)."),
-      countryCode: str("Two-letter country code."),
-      newOnBoard: boolean("Only return newly trending hashtags."),
-    },
   },
 
   // ===================== TikTok Shop =====================

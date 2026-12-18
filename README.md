@@ -14,7 +14,7 @@ Ask in plain language, for example "pull the last 20 TikTok videos from @nasa an
 
 ## Highlights
 
-- **107 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
+- **103 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
 - **Ad library coverage** for competitor research: TikTok, Meta (Facebook and Instagram), Google and LinkedIn.
 - **Zero install.** Runs through `npx`, nothing to install globally.
 - **Token-efficient.** Responses are trimmed by default to keep your context window lean.

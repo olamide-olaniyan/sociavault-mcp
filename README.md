@@ -1,6 +1,6 @@
 # SociaVault MCP Server
 
-**Social media data for AI agents.** This [Model Context Protocol](https://modelcontextprotocol.io) server gives Claude, Cursor, VS Code, Windsurf, Kiro and any other MCP client live, read-only access to public data from TikTok, Instagram, YouTube, X (Twitter), LinkedIn, Facebook, Reddit, Threads, Pinterest, Twitch and Google, plus the TikTok, Meta, Google and LinkedIn ad libraries.
+**Social media data for AI agents.** This [Model Context Protocol](https://modelcontextprotocol.io) server gives Claude, Cursor, VS Code, Windsurf, Kiro and any other MCP client live, read-only access to public data from 25+ platforms: TikTok, Instagram, YouTube, X (Twitter), LinkedIn, Facebook, Reddit, Threads, Pinterest, Snapchat, Telegram, Bluesky, Truth Social, Twitch, Kick, Kwai, Spotify, Apple Music, SoundCloud, GitHub, Cosmos, Amazon storefronts, link-in-bio pages and Google, plus the TikTok, Meta, Google and LinkedIn ad libraries.
 
 Ask in plain language, for example "pull the last 20 TikTok videos from @nasa and rank them by views", and your agent calls the right endpoint and gets structured JSON back. It runs on the [SociaVault social media scraping API](https://sociavault.com), so there's no scraper to host, no browser to run and no login involved. Public data only.
 
@@ -14,7 +14,7 @@ Ask in plain language, for example "pull the last 20 TikTok videos from @nasa an
 
 ## Highlights
 
-- **103 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
+- **170 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
 - **Ad library coverage** for competitor research: TikTok, Meta (Facebook and Instagram), Google and LinkedIn.
 - **Zero install.** Runs through `npx`, nothing to install globally.
 - **Token-efficient.** Responses are trimmed by default to keep your context window lean.
@@ -160,26 +160,39 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 
 | Platform | Tools |
 |----------|-------|
-| TikTok | 22 |
+| TikTok | 19 |
 | TikTok Shop | 4 |
 | TikTok Ad Library | 2 |
-| Instagram | 9 |
+| Instagram | 14 |
 | YouTube | 13 |
 | Twitter / X | 13 |
-| LinkedIn | 3 |
+| LinkedIn | 5 |
 | LinkedIn Ad Library | 2 |
 | Facebook | 8 |
-| Facebook Ad Library | 4 |
+| Facebook Ad Library | 5 |
 | Facebook Marketplace | 3 |
 | Google (search and ad library) | 4 |
 | Reddit | 6 |
 | Threads | 5 |
 | Pinterest | 4 |
 | Twitch | 4 |
+| Snapchat | 3 |
+| Telegram | 3 |
+| Bluesky | 3 |
+| Truth Social | 3 |
+| Kick | 5 |
+| Kwai | 3 |
+| Spotify | 8 |
+| Apple Music | 4 |
+| SoundCloud | 3 |
+| GitHub | 10 |
+| Cosmos | 7 |
+| Amazon | 1 |
+| Link in bio (Linktree, Komi, Pillar, Lnk.Bio, Link.me) | 5 |
 | Account | 1 |
 
 ### TikTok
-`tiktok_profile`, `tiktok_demographics`, `tiktok_videos`, `tiktok_video_info`, `tiktok_transcript`, `tiktok_live`, `tiktok_comments`, `tiktok_comment_replies`, `tiktok_following`, `tiktok_followers`, `tiktok_search_users`, `tiktok_search_hashtag`, `tiktok_search_keyword`, `tiktok_search_music`, `tiktok_search_top`, `tiktok_music_popular`, `tiktok_music_details`, `tiktok_music_videos`, `tiktok_trending`, `tiktok_creators_popular`, `tiktok_videos_popular`, `tiktok_hashtags_popular`
+`tiktok_profile`, `tiktok_demographics`, `tiktok_videos`, `tiktok_video_info`, `tiktok_transcript`, `tiktok_live`, `tiktok_comments`, `tiktok_comment_replies`, `tiktok_following`, `tiktok_followers`, `tiktok_search_users`, `tiktok_search_hashtag`, `tiktok_search_keyword`, `tiktok_search_music`, `tiktok_search_top`, `tiktok_music_details`, `tiktok_music_videos`, `tiktok_trending`, `tiktok_hashtag_videos`
 
 ### TikTok Shop
 `tiktok_shop_products`, `tiktok_shop_product_details`, `tiktok_shop_search`, `tiktok_shop_product_reviews`
@@ -188,7 +201,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `tiktok_ad_library_search`, `tiktok_ad_library_ad`
 
 ### Instagram
-`instagram_profile`, `instagram_posts`, `instagram_post_info`, `instagram_transcript`, `instagram_comments`, `instagram_reels`, `instagram_highlights`, `instagram_highlight_detail`, `instagram_reels_by_song`
+`instagram_profile`, `instagram_posts`, `instagram_post_info`, `instagram_transcript`, `instagram_comments`, `instagram_reels`, `instagram_highlights`, `instagram_highlight_detail`, `instagram_reels_by_song`, `instagram_basic_profile`, `instagram_search`, `instagram_search_popular`, `instagram_comment_replies`, `instagram_search_hashtag`
 
 ### YouTube
 `youtube_channel`, `youtube_channel_videos`, `youtube_channel_shorts`, `youtube_video`, `youtube_video_transcript`, `youtube_search`, `youtube_search_hashtag`, `youtube_video_comments`, `youtube_video_comment_replies`, `youtube_shorts_trending`, `youtube_channel_playlists`, `youtube_channel_lives`, `youtube_channel_community_posts`
@@ -197,7 +210,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `twitter_profile`, `twitter_user_tweets`, `twitter_user_tweets_all`, `twitter_tweet`, `twitter_tweet_transcript`, `twitter_comments`, `twitter_quotes`, `twitter_retweets`, `twitter_search`, `twitter_followers`, `twitter_followings`, `twitter_community`, `twitter_community_tweets`
 
 ### LinkedIn
-`linkedin_profile`, `linkedin_company`, `linkedin_post`
+`linkedin_profile`, `linkedin_company`, `linkedin_post`, `linkedin_search_posts`, `linkedin_post_transcript`
 
 ### LinkedIn Ad Library
 `linkedin_ad_library_search`, `linkedin_ad_library_ad_details`
@@ -206,13 +219,13 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `facebook_profile`, `facebook_profile_posts`, `facebook_comment_replies`, `facebook_profile_reels`, `facebook_group_posts`, `facebook_post`, `facebook_post_transcript`, `facebook_post_comments`
 
 ### Facebook Ad Library
-`facebook_ad_library_ad_details`, `facebook_ad_library_search`, `facebook_ad_library_company_ads`, `facebook_ad_library_search_companies`
+`facebook_ad_library_ad_details`, `facebook_ad_library_search`, `facebook_ad_library_company_ads`, `facebook_ad_library_search_companies`, `facebook_ad_library_ad_transcript`
 
 ### Facebook Marketplace
 `facebook_marketplace_location_search`, `facebook_marketplace_search`, `facebook_marketplace_item`
 
 ### Google
-`google_search`, `google_ad_library_company_ads`, `google_ad_library_ad_details`, `google_ad_library_search_advertisers`
+`google_ad_library_company_ads`, `google_ad_library_ad_details`, `google_ad_library_search_advertisers`, `google_search`
 
 ### Reddit
 `reddit_subreddit_details`, `reddit_subreddit`, `reddit_subreddit_search`, `reddit_post_comments`, `reddit_post_transcript`, `reddit_search`
@@ -225,6 +238,45 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 
 ### Twitch
 `twitch_profile`, `twitch_user_videos`, `twitch_user_schedule`, `twitch_clip`
+
+### Snapchat
+`snapchat_profile`, `snapchat_spotlight`, `snapchat_spotlight_comments`
+
+### Telegram
+`telegram_channel`, `telegram_channel_posts`, `telegram_post`
+
+### Bluesky
+`bluesky_profile`, `bluesky_user_posts`, `bluesky_post`
+
+### Truth Social
+`truthsocial_profile`, `truthsocial_user_posts`, `truthsocial_post`
+
+### Kick
+`kick_channel_follower_count`, `kick_livestream`, `kick_video`, `kick_clip`, `kick_clip_transcript`
+
+### Kwai
+`kwai_profile`, `kwai_user_posts`, `kwai_post`
+
+### Spotify
+`spotify_profile`, `spotify_artist`, `spotify_track`, `spotify_album`, `spotify_playlist`, `spotify_search`, `spotify_podcast`, `spotify_podcast_episodes`
+
+### Apple Music
+`apple_music_artist`, `apple_music_album`, `apple_music_track`, `apple_music_search`
+
+### SoundCloud
+`soundcloud_artist`, `soundcloud_artist_tracks`, `soundcloud_track`
+
+### GitHub
+`github_user`, `github_user_repositories`, `github_user_pull_requests`, `github_user_activity`, `github_user_followers`, `github_user_following`, `github_user_contributions`, `github_repository`, `github_trending_repositories`, `github_trending_developers`
+
+### Cosmos
+`cosmos_profile`, `cosmos_user_posts`, `cosmos_user_clusters`, `cosmos_post`, `cosmos_cluster`, `cosmos_cluster_posts`, `cosmos_search`
+
+### Amazon
+`amazon_shop`
+
+### Link in bio
+`linktree_page`, `komi_page`, `pillar_page`, `linkbio_page`, `linkme_page`
 
 ### Account
 `check_credits` checks your remaining credit balance.

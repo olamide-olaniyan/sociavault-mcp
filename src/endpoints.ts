@@ -218,6 +218,16 @@ export const endpoints: EndpointDef[] = [
     params: { region: str("Two-letter region code (e.g. 'US').", true), trim: trim() },
   },
 
+  {
+    name: "tiktok_hashtag_videos",
+    title: "TikTok hashtag videos by ID",
+    description: "Gets the videos for a TikTok hashtag by its numeric hashtag ID. Paginate with cursor.",
+    path: "/v1/scrape/tiktok/hashtag/videos",
+    params: {
+      hashtag_id: str("The hashtag's numeric ID. Any video that uses the hashtag has it in 'text_extra[].hashtag_id'.", true),
+      cursor: cursor("Cursor to get more videos. Get 'cursor' from previous response."),
+    },
+  },
   // ===================== TikTok Shop =====================
   {
     name: "tiktok_shop_products",
@@ -326,6 +336,53 @@ export const endpoints: EndpointDef[] = [
     params: { audio_id: str("Instagram audio/song id.", true), max_id: str("Pagination id from a previous response.") },
   },
 
+  {
+    name: "instagram_basic_profile",
+    title: "Instagram basic profile",
+    description: "Get a basic public Instagram profile by numeric user ID. Useful as a fallback when a handle-based lookup fails (some valid accounts return \"account does not exist\" when queried by username).",
+    path: "/v1/scrape/instagram/basic-profile",
+    params: { userId: str("Instagram numeric user ID", true) },
+  },
+  {
+    name: "instagram_search",
+    title: "Instagram search",
+    description: "Instagram native search: find users, hashtags, and places. Use this for account or entity lookup. It returns one page and does not return posts.",
+    path: "/v1/scrape/instagram/search",
+    params: { query: str("The username, hashtag, place, or keyword to search for", true) },
+  },
+  {
+    name: "instagram_search_popular",
+    title: "Instagram popular search",
+    description: "Explore an Instagram topic and its curated posts. Use this when you want the Popular page's generated description, sources, suggested terms, media count, and paginated posts. Paginate with cursor.",
+    path: "/v1/scrape/instagram/search/popular",
+    params: {
+      query: str("The Popular topic to search for", true),
+      cursor: cursor("The opaque cursor returned by the previous response. Use it with the same query to fetch the next page of posts."),
+    },
+  },
+  {
+    name: "instagram_comment_replies",
+    title: "Instagram comment replies",
+    description: "Get replies to a specific Instagram comment. Provide the post or reel 'url' and the parent 'comment_id' (obtained from the Comments endpoint). Use the 'cursor' from each response to load more replies.",
+    path: "/v1/scrape/instagram/comment/replies",
+    params: {
+      url: str("The Instagram post or reel URL", true),
+      comment_id: str("The parent comment ID from the Comments endpoint", true),
+      cursor: cursor("Cursor for pagination. Get 'cursor' from the previous response to fetch more replies."),
+    },
+  },
+  {
+    name: "instagram_search_hashtag",
+    title: "Instagram search hashtag posts",
+    description: "Find public Instagram posts and reels for a hashtag. Paginate with cursor.",
+    path: "/v1/scrape/instagram/search/hashtag",
+    params: {
+      hashtag: str("The hashtag to search for. The # is optional.", true),
+      date_posted: str("Only return posts Google indexed within this recent window. One of: last-hour, last-day, last-week, last-month, last-year."),
+      media_type: str("Use 'all' to search public posts and reels, or 'reels' to return only reels. Defaults to 'all'."),
+      cursor: cursor("Cursor from the previous response. Here it is the next Google results page number."),
+    },
+  },
   // ===================== YouTube =====================
   {
     name: "youtube_channel",
@@ -547,6 +604,24 @@ export const endpoints: EndpointDef[] = [
     params: { url: str("Full LinkedIn post URL.", true) },
   },
 
+  {
+    name: "linkedin_search_posts",
+    title: "LinkedIn search posts",
+    description: "Search for public LinkedIn posts by keyword. Uses Google Search to find indexed posts, then scrapes the public LinkedIn pages. Use the 'cursor' from each response to page through more results.",
+    path: "/v1/scrape/linkedin/search/posts",
+    params: {
+      query: str("Keyword or phrase to search for in public LinkedIn posts", true),
+      date_posted: str("Filter results by how recently they were posted (based on Google-indexed results) One of: last-hour, last-day, last-week, last-month, last-year."),
+      cursor: cursor("Pagination cursor from the previous response. Must be between 1 and 11; cursor 12 or greater returns a 400 response."),
+    },
+  },
+  {
+    name: "linkedin_post_transcript",
+    title: "LinkedIn post transcript",
+    description: "Get the transcript from a LinkedIn post video, when LinkedIn exposes one. Returns the transcript text for the video attached to the given post.",
+    path: "/v1/scrape/linkedin/post/transcript",
+    params: { url: str("The URL of the LinkedIn post to get the transcript from", true) },
+  },
   // ===================== Facebook =====================
   {
     name: "facebook_profile",
@@ -672,6 +747,16 @@ export const endpoints: EndpointDef[] = [
     params: { query: str("Advertiser/company name to search for.", true) },
   },
 
+  {
+    name: "facebook_ad_library_ad_transcript",
+    title: "Facebook Ad Library ad transcript",
+    description: "Get the transcript for a Facebook Ad Library video ad by ad ID or URL. Provide either 'id' or 'url'.",
+    path: "/v1/scrape/facebook-ad-library/ad/transcript",
+    params: {
+      id: str("Facebook Ad ID (provide either id or url)"),
+      url: str("Facebook Ad URL (provide either id or url)"),
+    },
+  },
   // ===================== Facebook Marketplace =====================
   {
     name: "facebook_marketplace_location_search",
@@ -1003,6 +1088,541 @@ export const endpoints: EndpointDef[] = [
     params: { url: str("Full Pinterest board URL.", true), cursor: cursor(), trim: trim() },
   },
 
+  // ===================== Amazon =====================
+  {
+    name: "amazon_shop",
+    title: "Amazon shop",
+    description: "Get a creator's Amazon storefront (amazon.com/shop/<handle>): their profile, idea lists, photos, shoppable videos, trending picks and curations. Send the response's pageToken back, unchanged, for the next items.",
+    path: "/v1/scrape/amazon/shop",
+    params: {
+      url: str("Amazon storefront URL (https://www.amazon.com/shop/<handle>)", true),
+      pageToken: str("The pageToken from the previous response, sent back unchanged for the next items. Leave it out for the first page."),
+    },
+  },
+  // ===================== Link in bio =====================
+  {
+    name: "linktree_page",
+    title: "Linktree page",
+    description: "Get a Linktree page (linktr.ee/<username>): the profile, its links, and one field per social account.",
+    path: "/v1/scrape/linktree",
+    params: { url: str("Linktree page URL (https://linktr.ee/<username>)", true) },
+  },
+  {
+    name: "komi_page",
+    title: "Komi page",
+    description: "Get a Komi page (<name>.komi.io): the profile, its social accounts, and every item on the page.",
+    path: "/v1/scrape/komi",
+    params: { url: str("Komi page URL (https://<name>.komi.io/)", true) },
+  },
+  {
+    name: "pillar_page",
+    title: "Pillar page",
+    description: "Get a Pillar page (pillar.io/<page>): the creator, one field per social account, their links, and their products.",
+    path: "/v1/scrape/pillar",
+    params: { url: str("Pillar page URL (https://pillar.io/<page>)", true) },
+  },
+  {
+    name: "linkbio_page",
+    title: "Lnk.Bio page",
+    description: "Get a Lnk.Bio page (lnk.bio/<handle>): the profile, its social accounts, and every link in page order.",
+    path: "/v1/scrape/linkbio",
+    params: { url: str("Lnk.Bio page URL (https://lnk.bio/<handle>)", true) },
+  },
+  {
+    name: "linkme_page",
+    title: "Link.me page",
+    description: "Get a Link.me page (link.me/<username>): the full profile as the page has it, with its links and sections.",
+    path: "/v1/scrape/linkme",
+    params: { url: str("Link.me page URL (https://link.me/<username>)", true) },
+  },
+  // ===================== GitHub =====================
+  {
+    name: "github_user",
+    title: "GitHub user",
+    description: "Get a GitHub user's public profile: name, bio, company, location, links and counts.",
+    path: "/v1/scrape/github/user",
+    params: {
+      handle: str("GitHub username, like 'torvalds'. Send 'handle' or 'url'."),
+      url: str("GitHub profile URL (https://github.com/<username>). Send 'handle' or 'url'."),
+    },
+  },
+  {
+    name: "github_user_repositories",
+    title: "GitHub user repositories",
+    description: "List a GitHub user's public repositories, 30 a page, with stars, forks, language, topics and license. Paginate with cursor.",
+    path: "/v1/scrape/github/user/repositories",
+    params: {
+      handle: str("GitHub username, like 'kentcdodds'. Send 'handle' or 'url'."),
+      url: str("GitHub profile URL (https://github.com/<username>). Send 'handle' or 'url'."),
+      type: str("Which repositories: 'owner' (the default), 'all' or 'member'."),
+      sort: str("Order: 'updated' (the default), 'created', 'pushed' or 'full_name'."),
+      direction: str("'asc' or 'desc'. Without it, 'full_name' sorts ascending and the others descending."),
+      cursor: cursor("The page number from the previous response's 'cursor'. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "github_user_pull_requests",
+    title: "GitHub user pull requests",
+    description: "List the pull requests a GitHub user opened, newest first, 30 a page. Paginate with cursor.",
+    path: "/v1/scrape/github/user/pull-requests",
+    params: {
+      handle: str("GitHub username, like 'torvalds'.", true),
+      since: str("Only pull requests opened on or after this date (YYYY-MM-DD)."),
+      until: str("Only pull requests opened on or before this date (YYYY-MM-DD)."),
+      cursor: cursor("The page number from the previous response's 'cursor'. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "github_user_activity",
+    title: "GitHub user activity",
+    description: "Get a month of a GitHub user's contribution activity, as their profile shows it, newest month first. Paginate with cursor.",
+    path: "/v1/scrape/github/user/activity",
+    params: {
+      handle: str("GitHub username, like 'kentcdodds'. Send 'handle' or 'url'."),
+      url: str("GitHub profile URL (https://github.com/<username>). Send 'handle' or 'url'."),
+      year: num("The year to read, like '2025'. This year by default."),
+      cursor: cursor("From the previous response's 'cursor': each page goes one month back."),
+    },
+  },
+  {
+    name: "github_user_followers",
+    title: "GitHub user followers",
+    description: "List a GitHub user's followers, 30 a page. Paginate with cursor.",
+    path: "/v1/scrape/github/user/followers",
+    params: {
+      handle: str("GitHub username, like 'torvalds'. Send 'handle' or 'url'."),
+      url: str("GitHub profile URL (https://github.com/<username>). Send 'handle' or 'url'."),
+      cursor: cursor("The page number from the previous response's 'cursor'. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "github_user_following",
+    title: "GitHub user following",
+    description: "List the accounts a GitHub user follows, 30 a page. Paginate with cursor.",
+    path: "/v1/scrape/github/user/following",
+    params: {
+      handle: str("GitHub username, like 'kentcdodds'. Send 'handle' or 'url'."),
+      url: str("GitHub profile URL (https://github.com/<username>). Send 'handle' or 'url'."),
+      cursor: cursor("The page number from the previous response's 'cursor'. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "github_user_contributions",
+    title: "GitHub user contributions",
+    description: "Get a GitHub user's contribution calendar for a year: the total and each day's count.",
+    path: "/v1/scrape/github/user/contributions",
+    params: {
+      handle: str("GitHub username, like 'torvalds'. Send 'handle' or 'url'."),
+      url: str("GitHub profile URL (https://github.com/<username>). Send 'handle' or 'url'."),
+      year: num("The year, like '2025'. This year by default."),
+    },
+  },
+  {
+    name: "github_repository",
+    title: "GitHub repository",
+    description: "Get a public GitHub repository: description, language, stars, forks, topics, license and dates.",
+    path: "/v1/scrape/github/repository",
+    params: { url: str("Repository URL (https://github.com/<owner>/<repo>).", true) },
+  },
+  {
+    name: "github_trending_repositories",
+    title: "GitHub trending repositories",
+    description: "Get GitHub's trending repositories, for any or one programming language, spoken language and time range.",
+    path: "/v1/scrape/github/trending/repositories",
+    params: {
+      language: str("A programming language, like 'javascript'. All languages by default."),
+      since: str("'daily' (the default), 'weekly' or 'monthly'."),
+      spoken_language_code: str("Only repositories in this spoken language, as a two-letter code like 'en'."),
+    },
+  },
+  {
+    name: "github_trending_developers",
+    title: "GitHub trending developers",
+    description: "Get GitHub's trending developers, for any or one programming language and time range.",
+    path: "/v1/scrape/github/trending/developers",
+    params: {
+      language: str("A programming language, like 'python'. All languages by default."),
+      since: str("'daily' (the default), 'weekly' or 'monthly'."),
+    },
+  },
+  // ===================== Spotify =====================
+  {
+    name: "spotify_profile",
+    title: "Spotify profile",
+    description: "Get a Spotify user's public profile: name, picture, followers, public playlists and recently played artists.",
+    path: "/v1/scrape/spotify/profile",
+    params: { url: str("Profile URL (https://open.spotify.com/user/<id>).", true) },
+  },
+  {
+    name: "spotify_artist",
+    title: "Spotify artist",
+    description: "Get a Spotify artist: profile, biography, followers, monthly listeners, top cities, discography and related artists.",
+    path: "/v1/scrape/spotify/artist",
+    params: {
+      id: str("Spotify artist ID, like '0cGUm45nv7Z6M6qdXYQGTX'. Send 'id' or 'url'."),
+      url: str("Spotify artist URL (https://open.spotify.com/artist/<id>). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "spotify_track",
+    title: "Spotify track",
+    description: "Get a Spotify track: name, duration, play count, album, artists and content rating.",
+    path: "/v1/scrape/spotify/track",
+    params: {
+      id: str("Spotify track ID, like '1ITJflybJsfarsUtiBvkfK'. Send 'id' or 'url'."),
+      url: str("Spotify track URL (https://open.spotify.com/track/<id>). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "spotify_album",
+    title: "Spotify album",
+    description: "Get a Spotify album: name, artists, release date, label, cover art, copyright and tracks.",
+    path: "/v1/scrape/spotify/album",
+    params: {
+      id: str("Spotify album ID, like '0pgrg7phBbnwGJ2HBEl9EG'. Send 'id' or 'url'."),
+      url: str("Spotify album URL (https://open.spotify.com/album/<id>). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "spotify_playlist",
+    title: "Spotify playlist",
+    description: "Get a Spotify playlist and its tracks, 50 a page. Paginate with cursor.",
+    path: "/v1/scrape/spotify/playlist",
+    params: {
+      id: str("Spotify playlist ID, like '37i9dQZF1DX4UtSsGT1Sbe'. Send 'id' or 'url'."),
+      url: str("Spotify playlist URL (https://open.spotify.com/playlist/<id>). Send 'id' or 'url'."),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "spotify_search",
+    title: "Spotify search",
+    description: "Search Spotify for tracks, artists, albums, playlists, podcasts, episodes, audiobooks, genres and users at once.",
+    path: "/v1/scrape/spotify/search",
+    params: { query: str("What to search for.", true) },
+  },
+  {
+    name: "spotify_podcast",
+    title: "Spotify podcast",
+    description: "Get a Spotify podcast: name, publisher, description, rating, topics, cover art and its latest episode.",
+    path: "/v1/scrape/spotify/podcast",
+    params: {
+      id: str("Spotify podcast (show) ID, like '3mliji9352UAk3XnWElnDV'. Send 'id' or 'url'."),
+      url: str("Spotify podcast (show) URL (https://open.spotify.com/show/<id>). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "spotify_podcast_episodes",
+    title: "Spotify podcast episodes",
+    description: "List a Spotify podcast's episodes, newest first, 50 a page. Paginate with cursor.",
+    path: "/v1/scrape/spotify/podcast/episodes",
+    params: {
+      id: str("Spotify podcast (show) ID, like '4rOoJ6Egrf8K2IrywzwOMk'. Send 'id' or 'url'."),
+      url: str("Spotify podcast (show) URL (https://open.spotify.com/show/<id>). Send 'id' or 'url'."),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  // ===================== Cosmos =====================
+  {
+    name: "cosmos_profile",
+    title: "Cosmos profile",
+    description: "Get a Cosmos user's profile: name, bio, links and counts.",
+    path: "/v1/scrape/cosmos/profile",
+    params: { handle: str("Cosmos username, like 'design'.", true) },
+  },
+  {
+    name: "cosmos_user_posts",
+    title: "Cosmos user posts",
+    description: "List a Cosmos user's posts. Paginate with cursor.",
+    path: "/v1/scrape/cosmos/user/posts",
+    params: {
+      handle: str("Cosmos username, like 'design'.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "cosmos_user_clusters",
+    title: "Cosmos user collections",
+    description: "List a Cosmos user's collections. Paginate with cursor.",
+    path: "/v1/scrape/cosmos/user/clusters",
+    params: {
+      handle: str("Cosmos username, like 'design'.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "cosmos_post",
+    title: "Cosmos post",
+    description: "Get a Cosmos post: caption, media, where it came from and who saved it.",
+    path: "/v1/scrape/cosmos/post",
+    params: { url: str("Post URL (https://www.cosmos.so/e/<id>).", true) },
+  },
+  {
+    name: "cosmos_cluster",
+    title: "Cosmos collection",
+    description: "Get a Cosmos collection: name, description, cover, counts and owner.",
+    path: "/v1/scrape/cosmos/cluster",
+    params: { url: str("Collection URL (https://www.cosmos.so/<username>/<collection>).", true) },
+  },
+  {
+    name: "cosmos_cluster_posts",
+    title: "Cosmos collection posts",
+    description: "List the posts in a Cosmos collection, 40 a page. Paginate with cursor.",
+    path: "/v1/scrape/cosmos/cluster/posts",
+    params: {
+      url: str("Collection URL (https://www.cosmos.so/<username>/<collection>).", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "cosmos_search",
+    title: "Cosmos search",
+    description: "Search Cosmos posts by keyword, 40 a page. Paginate with cursor.",
+    path: "/v1/scrape/cosmos/search",
+    params: {
+      query: str("What to search for.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  // ===================== Kick =====================
+  {
+    name: "kick_channel_follower_count",
+    title: "Kick channel follower count",
+    description: "Get a Kick channel's follower count.",
+    path: "/v1/scrape/kick/channel/follower-count",
+    params: { url: str("Channel URL (https://kick.com/<channel>).", true) },
+  },
+  {
+    name: "kick_livestream",
+    title: "Kick livestream",
+    description: "Check whether a Kick channel is live, and get its stream when it is.",
+    path: "/v1/scrape/kick/livestream",
+    params: { url: str("Channel URL (https://kick.com/<channel>).", true) },
+  },
+  {
+    name: "kick_video",
+    title: "Kick video",
+    description: "Get a Kick video (a past stream): title, category, duration, views and its video link.",
+    path: "/v1/scrape/kick/video",
+    params: { url: str("Video URL (https://kick.com/<channel>/videos/<id>).", true) },
+  },
+  {
+    name: "kick_clip",
+    title: "Kick clip",
+    description: "Get a Kick clip: title, views, likes, duration, category, creator, channel and its video link.",
+    path: "/v1/scrape/kick/clip",
+    params: { url: str("Clip URL (https://kick.com/<channel>/clips/<id>).", true) },
+  },
+  {
+    name: "kick_clip_transcript",
+    title: "Kick clip transcript",
+    description: "Get the transcript of a Kick clip from its captions.",
+    path: "/v1/scrape/kick/clip/transcript",
+    params: { url: str("Clip URL (https://kick.com/<channel>/clips/<id>).", true) },
+  },
+  // ===================== Apple Music =====================
+  {
+    name: "apple_music_artist",
+    title: "Apple Music artist",
+    description: "Get an Apple Music artist: top songs, albums, music videos, playlists and editorial notes.",
+    path: "/v1/scrape/apple-music/artist",
+    params: {
+      id: str("Apple Music artist ID, like '159260351'. Send 'id' or 'url'."),
+      url: str("Apple Music artist URL (https://music.apple.com/us/artist/<name>/<id>). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "apple_music_album",
+    title: "Apple Music album",
+    description: "Get an Apple Music album: tracks, artist, artwork, release info and more by the artist.",
+    path: "/v1/scrape/apple-music/album",
+    params: {
+      id: str("Apple Music album ID, like '1468058165'. Send 'id' or 'url'."),
+      url: str("Apple Music album URL (https://music.apple.com/us/album/<name>/<id>). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "apple_music_track",
+    title: "Apple Music track",
+    description: "Get an Apple Music track: title, album, artist, duration, track number and preview link.",
+    path: "/v1/scrape/apple-music/track",
+    params: {
+      id: str("Apple Music track ID, like '1468058169'. Send 'id' or 'url'."),
+      url: str("Apple Music track URL (the album link with '?i=<track id>'). Send 'id' or 'url'."),
+    },
+  },
+  {
+    name: "apple_music_search",
+    title: "Apple Music search",
+    description: "Search Apple Music for songs, albums, artists, playlists, stations, music videos or radio episodes.",
+    path: "/v1/scrape/apple-music/search",
+    params: {
+      query: str("What to search for.", true),
+      type: str("'all' (the default), 'song', 'album', 'artist', 'playlist', 'station', 'music_video' or 'radio_episode'."),
+    },
+  },
+  // ===================== Bluesky =====================
+  {
+    name: "bluesky_profile",
+    title: "Bluesky profile",
+    description: "Get a Bluesky profile: display name, bio, avatar, counts and verification.",
+    path: "/v1/scrape/bluesky/profile",
+    params: { handle: str("Bluesky handle, like 'espn.com' or 'name.bsky.social'.", true) },
+  },
+  {
+    name: "bluesky_user_posts",
+    title: "Bluesky user posts",
+    description: "List a Bluesky account's posts, newest first, 30 a page. A video's 'embed' has its stream ('playlist') and the video file the author uploaded, usually an MP4 ('downloadUrl'). Paginate with cursor.",
+    path: "/v1/scrape/bluesky/user/posts",
+    params: {
+      handle: str("Bluesky handle, like 'espn.com'. Send 'handle' or 'user_id'."),
+      user_id: str("The account's DID, like 'did:plc:x7d6j54pm22ufehkes6jo4jf'. Send 'handle' or 'user_id'."),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "bluesky_post",
+    title: "Bluesky post",
+    description: "Get a Bluesky post with its replies, up to 6 levels deep. A video's 'embed' has its stream ('playlist') and the video file the author uploaded, usually an MP4 ('downloadUrl'). A post that doesn't exist answers 404.",
+    path: "/v1/scrape/bluesky/post",
+    params: { url: str("Post URL (https://bsky.app/profile/<handle>/post/<id>).", true) },
+  },
+  // ===================== Kwai =====================
+  {
+    name: "kwai_profile",
+    title: "Kwai profile",
+    description: "Get a Kwai profile: name, bio, avatar, verification and counts.",
+    path: "/v1/scrape/kwai/profile",
+    params: {
+      handle: str("Kwai username, like 'KwaiBrasilOficial'. Send 'handle' or 'url'."),
+      url: str("Kwai profile URL (https://www.kwai.com/@<handle>). Send 'handle' or 'url'."),
+    },
+  },
+  {
+    name: "kwai_user_posts",
+    title: "Kwai user posts",
+    description: "List a Kwai account's videos, from the latest back. Paginate with cursor.",
+    path: "/v1/scrape/kwai/user/posts",
+    params: {
+      handle: str("Kwai username, like 'KwaiBrasilOficial'. Send 'handle' or 'url'."),
+      url: str("Kwai profile URL (https://www.kwai.com/@<handle>). Send 'handle' or 'url'."),
+      count: num("Videos per page: 20 by default, 50 at most."),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "kwai_post",
+    title: "Kwai post",
+    description: "Get a Kwai video: caption, video and cover links, duration, counts, author, music and tags.",
+    path: "/v1/scrape/kwai/post",
+    params: { url: str("Video URL (https://www.kwai.com/@<handle>/photo/<id>).", true) },
+  },
+  // ===================== Snapchat =====================
+  {
+    name: "snapchat_profile",
+    title: "Snapchat profile",
+    description: "Get a public Snapchat profile: name, bio, links, subscriber count, story, highlights and Spotlight.",
+    path: "/v1/scrape/snapchat/profile",
+    params: { handle: str("Snapchat username, like 'zane'.", true) },
+  },
+  {
+    name: "snapchat_spotlight",
+    title: "Snapchat Spotlight",
+    description: "Get a Snapchat Spotlight video: description, views, shares, comments, creator, length and video link.",
+    path: "/v1/scrape/snapchat/spotlight",
+    params: { url: str("Spotlight URL (https://www.snapchat.com/@<username>/spotlight/<id>).", true) },
+  },
+  {
+    name: "snapchat_spotlight_comments",
+    title: "Snapchat Spotlight comments",
+    description: "List a Snapchat Spotlight video's comments, 25 a page. Paginate with cursor.",
+    path: "/v1/scrape/snapchat/spotlight/comments",
+    params: {
+      url: str("Spotlight URL (https://www.snapchat.com/@<username>/spotlight/<id>).", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  // ===================== SoundCloud =====================
+  {
+    name: "soundcloud_artist",
+    title: "SoundCloud artist",
+    description: "Get a SoundCloud artist: name, bio, location, followers, track count and badges.",
+    path: "/v1/scrape/soundcloud/artist",
+    params: {
+      handle: str("SoundCloud username, like 'kehlanimusic'. Send 'handle' or 'url'."),
+      url: str("SoundCloud profile URL (https://soundcloud.com/<handle>). Send 'handle' or 'url'."),
+    },
+  },
+  {
+    name: "soundcloud_artist_tracks",
+    title: "SoundCloud artist tracks",
+    description: "List a SoundCloud artist's tracks, from the latest back, 20 a page. Paginate with cursor.",
+    path: "/v1/scrape/soundcloud/artist/tracks",
+    params: {
+      handle: str("SoundCloud username, like 'kehlanimusic'. Send 'handle' or 'url'."),
+      url: str("SoundCloud profile URL (https://soundcloud.com/<handle>). Send 'handle' or 'url'."),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "soundcloud_track",
+    title: "SoundCloud track",
+    description: "Get a SoundCloud track: title, description, genre, duration, plays, likes, comments, artwork and its artist.",
+    path: "/v1/scrape/soundcloud/track",
+    params: { url: str("Track URL (https://soundcloud.com/<artist>/<track>).", true) },
+  },
+  // ===================== Telegram =====================
+  {
+    name: "telegram_channel",
+    title: "Telegram channel",
+    description: "Get a public Telegram channel: name, description, avatar, subscribers and media counts.",
+    path: "/v1/scrape/telegram/channel",
+    params: { handle: str("Channel username, like 'telegram' for t.me/telegram.", true) },
+  },
+  {
+    name: "telegram_channel_posts",
+    title: "Telegram channel posts",
+    description: "List a public Telegram channel's posts, 20 a page, from the latest back. Paginate with cursor.",
+    path: "/v1/scrape/telegram/channel/posts",
+    params: {
+      handle: str("Channel username, like 'durov'.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "telegram_post",
+    title: "Telegram post",
+    description: "Get one post from a public Telegram channel: text, date, views, reactions and media.",
+    path: "/v1/scrape/telegram/post",
+    params: { url: str("Post URL (https://t.me/<channel>/<post id>).", true) },
+  },
+  // ===================== Truth Social =====================
+  {
+    name: "truthsocial_profile",
+    title: "Truth Social profile",
+    description: "Get a Truth Social profile: display name, bio, avatar, header, counts and verification.",
+    path: "/v1/scrape/truthsocial/profile",
+    params: { handle: str("Truth Social username, like 'realDonaldTrump'.", true) },
+  },
+  {
+    name: "truthsocial_user_posts",
+    title: "Truth Social user posts",
+    description: "List a Truth Social account's posts, newest first, 20 a page. Paginate with next_max_id.",
+    path: "/v1/scrape/truthsocial/user/posts",
+    params: {
+      handle: str("Truth Social username, like 'realDonaldTrump'. Send 'handle' or 'user_id'."),
+      user_id: str("The account's ID, from Profile. Send 'handle' or 'user_id'."),
+      trim: trim(),
+      next_max_id: str("The 'next_max_id' from the previous response, for older posts. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "truthsocial_post",
+    title: "Truth Social post",
+    description: "Get a Truth Social post: text, author, media, counts, and the post it quotes or replies to.",
+    path: "/v1/scrape/truthsocial/post",
+    params: { url: str("Post URL (https://truthsocial.com/@<username>/posts/<id>).", true) },
+  },
   // ===================== Account =====================
   {
     name: "check_credits",

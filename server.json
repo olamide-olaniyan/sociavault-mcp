@@ -3,7 +3,7 @@
   "name": "io.github.olamide-olaniyan/sociavault-mcp",
   "description": "Scrape social data from TikTok, Instagram, YouTube, X, LinkedIn, Reddit, and ad libraries.",
   "status": "active",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "websiteUrl": "https://sociavault.com",
   "repository": {
     "url": "https://github.com/olamide-olaniyan/sociavault-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "sociavault-mcp",
-      "version": "2.0.0",
+      "version": "2.1.0",
       "transport": {
         "type": "stdio"
       },

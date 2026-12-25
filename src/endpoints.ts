@@ -528,11 +528,10 @@ export const endpoints: EndpointDef[] = [
   {
     name: "twitch_user_videos",
     title: "Twitch user videos",
-    description: "List a Twitch user's videos (VODs/highlights/clips). Paginate with cursor.",
+    description: "List up to 100 of a Twitch user's videos (past broadcasts, highlights, uploads) in one call. There is no pagination.",
     path: "/v1/scrape/twitch/user/videos",
     params: {
       handle: str("Twitch username/login.", true),
-      cursor: cursor(),
       filter_by: str("Video type filter, e.g. 'archive', 'highlight', 'upload'."),
       sort_by: str("Sort order, e.g. 'time' or 'views'."),
     },
@@ -550,6 +549,13 @@ export const endpoints: EndpointDef[] = [
     description: "Get details for a single Twitch clip by URL.",
     path: "/v1/scrape/twitch/clip",
     params: { url: str("Full Twitch clip URL.", true) },
+  },
+  {
+    name: "twitch_clip_transcript",
+    title: "Twitch clip transcript",
+    description: "Get the transcript of a Twitch clip from its captions.",
+    path: "/v1/scrape/twitch/clip/transcript",
+    params: { url: str("Clip URL (https://www.twitch.tv/<channel>/clip/<id> or https://clips.twitch.tv/<id>).", true) },
   },
 
   // ===================== TikTok Ad Library =====================

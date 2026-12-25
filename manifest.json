@@ -2,9 +2,9 @@
   "manifest_version": "0.3",
   "name": "sociavault-mcp",
   "display_name": "SociaVault",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Scrape social data from TikTok, Instagram, YouTube, X, LinkedIn, Reddit, and ad libraries.",
-  "long_description": "SociaVault gives your AI assistant live access to public social media data across 25+ platforms, including TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Reddit, Threads, Pinterest, Snapchat, Telegram, Bluesky, Spotify and GitHub, with 170 tools for profiles, posts, comments, transcripts, search, trends and ad libraries (TikTok, Meta, Google and LinkedIn). Requires a SociaVault API key.",
+  "long_description": "SociaVault gives your AI assistant live access to public social media data across 25+ platforms, including TikTok, Instagram, YouTube, X, LinkedIn, Facebook, Reddit, Threads, Pinterest, Snapchat, Telegram, Bluesky, Spotify and GitHub, with 171 tools for profiles, posts, comments, transcripts, search, trends and ad libraries (TikTok, Meta, Google and LinkedIn). Requires a SociaVault API key.",
   "author": {
     "name": "SociaVault",
     "url": "https://sociavault.com"

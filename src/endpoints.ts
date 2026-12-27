@@ -813,6 +813,8 @@ export const endpoints: EndpointDef[] = [
       region: str("Region code filter."),
       start_date: str("Start date filter (YYYY-MM-DD)."),
       end_date: str("End date filter (YYYY-MM-DD)."),
+      platform: str("Only ads shown on one Google service: google_search, youtube, google_maps, google_play or google_shopping."),
+      format: str("Only ads in one format: text, image or video."),
       cursor: cursor(),
     },
   },
@@ -828,18 +830,22 @@ export const endpoints: EndpointDef[] = [
     title: "Google Ad Transparency advertiser search",
     description: "Find advertisers in Google's Ad Transparency Center by name.",
     path: "/v1/scrape/google-ad-library/search-advertisers",
-    params: { query: str("Advertiser name to search for.", true) },
+    params: {
+      query: str("Advertiser name to search for.", true),
+      region: str("2-letter country code: only advertisers with ads there."),
+    },
   },
 
   // ===================== LinkedIn Ad Library =====================
   {
     name: "linkedin_ad_library_search",
     title: "LinkedIn Ad Library search",
-    description: "Search the LinkedIn Ad Library by company or keyword, with country and date filters.",
+    description: "Search the LinkedIn Ad Library by company, company ID or keyword, with country and date filters.",
     path: "/v1/scrape/linkedin-ad-library/search",
     params: {
-      company: str("Advertiser/company name (or use keyword)."),
-      keyword: str("Keyword to search for (or use company)."),
+      company: str("Advertiser/company name (or use companyId or keyword)."),
+      companyId: str("The advertiser's LinkedIn company ID, a number (or use company or keyword)."),
+      keyword: str("Keyword to search for (or use company or companyId)."),
       countries: str("Comma-separated country codes."),
       startDate: str("Start date filter (YYYY-MM-DD)."),
       endDate: str("End date filter (YYYY-MM-DD)."),

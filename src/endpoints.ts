@@ -847,8 +847,8 @@ export const endpoints: EndpointDef[] = [
       companyId: str("The advertiser's LinkedIn company ID, a number (or use company or keyword)."),
       keyword: str("Keyword to search for (or use company or companyId)."),
       countries: str("Comma-separated country codes."),
-      startDate: str("Start date filter (YYYY-MM-DD)."),
-      endDate: str("End date filter (YYYY-MM-DD)."),
+      startDate: str("Start date, YYYY-MM-DD. Send it with endDate; it can't be earlier than one year ago."),
+      endDate: str("End date, YYYY-MM-DD. Send it with startDate; the latest is yesterday, in UTC."),
       paginationToken: str("Pagination token from a previous response."),
     },
   },
@@ -1607,6 +1607,41 @@ export const endpoints: EndpointDef[] = [
     description: "Get one post from a public Telegram channel: text, date, views, reactions and media.",
     path: "/v1/scrape/telegram/post",
     params: { url: str("Post URL (https://t.me/<channel>/<post id>).", true) },
+  },
+  // ===================== Flickr =====================
+  {
+    name: "flickr_post",
+    title: "Flickr post",
+    description: "Get one public Flickr photo or video: title, description, author, license, tags, dates, views, faves, comments and image links in 10 sizes.",
+    path: "/v1/scrape/flickr/post",
+    params: { url: str("Photo or video URL, like 'https://www.flickr.com/photos/library_of_congress/55703052260/'. A flic.kr short link or the photo's id works too.", true) },
+  },
+  {
+    name: "flickr_profile",
+    title: "Flickr profile",
+    description: "Get a public Flickr account: names, photo, bio, location, website, join date, Pro status, photo, follower and following counts, total views and its other social links.",
+    path: "/v1/scrape/flickr/profile",
+    params: { url: str("Profile or photostream URL, like 'https://www.flickr.com/people/library_of_congress/', or the username in it.", true) },
+  },
+  {
+    name: "flickr_search",
+    title: "Flickr search",
+    description: "Search Flickr's public photos and videos, 25 a page. Paginate with cursor.",
+    path: "/v1/scrape/flickr/search",
+    params: {
+      query: str("Keyword or phrase to search for, like 'redwood'.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, with the same query, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "flickr_user_posts",
+    title: "Flickr user posts",
+    description: "List a Flickr account's public photos and videos, newest first, 25 a page. Paginate with cursor.",
+    path: "/v1/scrape/flickr/user/posts",
+    params: {
+      url: str("Profile or photostream URL, like 'https://www.flickr.com/photos/nasahqphoto/', or the username in it.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, with the same url, for the next page. Leave it out for the first page."),
+    },
   },
   // ===================== Truth Social =====================
   {

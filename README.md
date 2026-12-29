@@ -1,6 +1,6 @@
 # SociaVault MCP Server
 
-**Social media data for AI agents.** This [Model Context Protocol](https://modelcontextprotocol.io) server gives Claude, Cursor, VS Code, Windsurf, Kiro and any other MCP client live, read-only access to public data from 25+ platforms: TikTok, Instagram, YouTube, X (Twitter), LinkedIn, Facebook, Reddit, Threads, Pinterest, Snapchat, Telegram, Bluesky, Truth Social, Twitch, Kick, Kwai, Spotify, Apple Music, SoundCloud, GitHub, Cosmos, Amazon storefronts, link-in-bio pages and Google, plus the TikTok, Meta, Google and LinkedIn ad libraries.
+**Social media data for AI agents.** This [Model Context Protocol](https://modelcontextprotocol.io) server gives Claude, Cursor, VS Code, Windsurf, Kiro and any other MCP client live, read-only access to public data from 25+ platforms: TikTok, Instagram, YouTube, X (Twitter), LinkedIn, Facebook, Reddit, Threads, Pinterest, Snapchat, Telegram, Flickr, Bluesky, Truth Social, Twitch, Kick, Kwai, Spotify, Apple Music, SoundCloud, GitHub, Cosmos, Amazon storefronts, link-in-bio pages and Google, plus the TikTok, Meta, Google and LinkedIn ad libraries.
 
 Ask in plain language, for example "pull the last 20 TikTok videos from @nasa and rank them by views", and your agent calls the right endpoint and gets structured JSON back. It runs on the [SociaVault social media scraping API](https://sociavault.com), so there's no scraper to host, no browser to run and no login involved. Public data only.
 
@@ -14,7 +14,7 @@ Ask in plain language, for example "pull the last 20 TikTok videos from @nasa an
 
 ## Highlights
 
-- **171 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
+- **175 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
 - **Ad library coverage** for competitor research: TikTok, Meta (Facebook and Instagram), Google and LinkedIn.
 - **Zero install.** Runs through `npx`, nothing to install globally.
 - **Token-efficient.** Responses are trimmed by default to keep your context window lean.
@@ -175,9 +175,10 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 | Reddit | 6 |
 | Threads | 5 |
 | Pinterest | 4 |
-| Twitch | 4 |
+| Twitch | 5 |
 | Snapchat | 3 |
 | Telegram | 3 |
+| Flickr | 4 |
 | Bluesky | 3 |
 | Truth Social | 3 |
 | Kick | 5 |
@@ -237,13 +238,15 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `pinterest_search`, `pinterest_pin`, `pinterest_user_boards`, `pinterest_board`
 
 ### Twitch
-`twitch_profile`, `twitch_user_videos`, `twitch_user_schedule`, `twitch_clip`
+`twitch_profile`, `twitch_user_videos`, `twitch_user_schedule`, `twitch_clip`, `twitch_clip_transcript`
 
 ### Snapchat
 `snapchat_profile`, `snapchat_spotlight`, `snapchat_spotlight_comments`
 
 ### Telegram
 `telegram_channel`, `telegram_channel_posts`, `telegram_post`
+### Flickr
+`flickr_post`, `flickr_profile`, `flickr_search`, `flickr_user_posts`
 
 ### Bluesky
 `bluesky_profile`, `bluesky_user_posts`, `bluesky_post`

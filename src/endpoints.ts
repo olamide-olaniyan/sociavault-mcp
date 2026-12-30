@@ -628,6 +628,36 @@ export const endpoints: EndpointDef[] = [
     path: "/v1/scrape/linkedin/post/transcript",
     params: { url: str("The URL of the LinkedIn post to get the transcript from", true) },
   },
+  {
+    name: "linkedin_company_posts",
+    title: "LinkedIn company posts",
+    description: "Get a LinkedIn company's posts, page 1 to 7 (LinkedIn shows a company's first 7 pages to visitors who aren't logged in): each post's link, id, text and date.",
+    path: "/v1/scrape/linkedin/company/posts",
+    params: {
+      url: str("Full LinkedIn company URL, like https://www.linkedin.com/company/shopify/.", true),
+      page: num("Page 1 to 7 (1 by default)."),
+    },
+  },
+  {
+    name: "linkedin_search_jobs",
+    title: "LinkedIn search jobs",
+    description: "Search LinkedIn's public job listings: 10 jobs a page, each with its title, company, location and when it was posted. Use the 'cursor' from each response to get the next page.",
+    path: "/v1/scrape/linkedin/search/jobs",
+    params: {
+      query: str("What to search for, like 'software engineer'.", true),
+      location: str("Where the jobs are, like 'Texas' or 'London'."),
+      date_posted: str("Only jobs posted recently. One of: last-24-hours, last-week."),
+      company_id: str("Only one company's jobs: its numeric LinkedIn company id (the id from linkedin_company, like 1035 for Microsoft)."),
+      cursor: cursor("The cursor from the previous response (the next offset: 10, 20 and so on, up to 990). Omit for the first page."),
+    },
+  },
+  {
+    name: "linkedin_job",
+    title: "LinkedIn job",
+    description: "Get one LinkedIn job by URL: title, company, location, description, employment type, seniority level, industries and whether it still takes applications.",
+    path: "/v1/scrape/linkedin/job",
+    params: { url: str("The job's URL, like https://www.linkedin.com/jobs/view/4497727067/, a URL from linkedin_search_jobs, or the job's number.", true) },
+  },
   // ===================== Facebook =====================
   {
     name: "facebook_profile",

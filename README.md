@@ -14,7 +14,7 @@ Ask in plain language, for example "pull the last 20 TikTok videos from @nasa an
 
 ## Highlights
 
-- **179 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
+- **182 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
 - **Ad library coverage** for competitor research: TikTok, Meta (Facebook and Instagram), Google and LinkedIn.
 - **Zero install.** Runs through `npx`, nothing to install globally.
 - **Token-efficient.** Responses are trimmed by default to keep your context window lean.
@@ -166,7 +166,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 | Instagram | 14 |
 | YouTube | 13 |
 | Twitter / X | 13 |
-| LinkedIn | 5 |
+| LinkedIn | 8 |
 | LinkedIn Ad Library | 2 |
 | Facebook | 8 |
 | Facebook Ad Library | 5 |
@@ -212,7 +212,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `twitter_profile`, `twitter_user_tweets`, `twitter_user_tweets_all`, `twitter_tweet`, `twitter_tweet_transcript`, `twitter_comments`, `twitter_quotes`, `twitter_retweets`, `twitter_search`, `twitter_followers`, `twitter_followings`, `twitter_community`, `twitter_community_tweets`
 
 ### LinkedIn
-`linkedin_profile`, `linkedin_company`, `linkedin_post`, `linkedin_search_posts`, `linkedin_post_transcript`
+`linkedin_profile`, `linkedin_company`, `linkedin_company_posts`, `linkedin_post`, `linkedin_search_posts`, `linkedin_post_transcript`, `linkedin_search_jobs`, `linkedin_job`
 
 ### LinkedIn Ad Library
 `linkedin_ad_library_search`, `linkedin_ad_library_ad_details`

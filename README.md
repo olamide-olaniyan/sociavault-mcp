@@ -14,7 +14,7 @@ Ask in plain language, for example "pull the last 20 TikTok videos from @nasa an
 
 ## Highlights
 
-- **182 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
+- **185 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
 - **Ad library coverage** for competitor research: TikTok, Meta (Facebook and Instagram), Google and LinkedIn.
 - **Zero install.** Runs through `npx`, nothing to install globally.
 - **Token-efficient.** Responses are trimmed by default to keep your context window lean.
@@ -174,7 +174,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 | Google (search and ad library) | 4 |
 | Reddit | 6 |
 | Threads | 5 |
-| Pinterest | 4 |
+| Pinterest | 7 |
 | Twitch | 5 |
 | Snapchat | 3 |
 | Telegram | 3 |
@@ -236,7 +236,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `threads_profile`, `threads_user_posts`, `threads_post`, `threads_search`, `threads_search_users`
 
 ### Pinterest
-`pinterest_search`, `pinterest_pin`, `pinterest_user_boards`, `pinterest_board`
+`pinterest_search`, `pinterest_pin`, `pinterest_user_boards`, `pinterest_user_pins`, `pinterest_board`, `pinterest_profile`, `pinterest_topic`
 
 ### Twitch
 `twitch_profile`, `twitch_user_videos`, `twitch_user_schedule`, `twitch_clip`, `twitch_clip_transcript`

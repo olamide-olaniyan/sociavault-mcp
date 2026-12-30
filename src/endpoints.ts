@@ -1120,7 +1120,18 @@ export const endpoints: EndpointDef[] = [
     title: "Pinterest user boards",
     description: "List a Pinterest user's boards.",
     path: "/v1/scrape/pinterest/user/boards",
-    params: { handle: str("Pinterest username.", true), trim: trim() },
+    params: { handle: str("Pinterest username.", true), cursor: cursor("The cursor from the previous response, for the next 10 boards. Omit for the first page."), trim: trim() },
+  },
+  {
+    name: "pinterest_user_pins",
+    title: "Pinterest user pins",
+    description: "List a Pinterest user's pins: the pins they saved and created (feed profile, the default, 25 a page) or only the ones they created (feed created, 15 a page). Paginate with cursor, keeping the same handle and feed.",
+    path: "/v1/scrape/pinterest/user/pins",
+    params: {
+      handle: str("Pinterest username, or a profile URL.", true),
+      feed: str("profile (saved and created pins, the default) or created (only the ones they created)."),
+      cursor: cursor("The cursor from the previous response, with the same handle and feed. Omit for the first page."),
+    },
   },
   {
     name: "pinterest_board",
@@ -1128,6 +1139,20 @@ export const endpoints: EndpointDef[] = [
     description: "Get the pins inside a Pinterest board by URL. Paginate with cursor.",
     path: "/v1/scrape/pinterest/board",
     params: { url: str("Full Pinterest board URL.", true), cursor: cursor(), trim: trim() },
+  },
+  {
+    name: "pinterest_profile",
+    title: "Pinterest profile",
+    description: "Get a Pinterest profile by URL: id, username, name, about, picture, website, and its follower, following, pin and board counts.",
+    path: "/v1/scrape/pinterest/profile",
+    params: { url: str("Pinterest profile URL (any Pinterest country site), or the username.", true) },
+  },
+  {
+    name: "pinterest_topic",
+    title: "Pinterest topic",
+    description: "Get a Pinterest ideas page (topic) by URL: its name, search count, related topics and when it was updated.",
+    path: "/v1/scrape/pinterest/topic",
+    params: { url: str("Pinterest ideas page URL (https://www.pinterest.com/ideas/<name>/<id>/).", true) },
   },
 
   // ===================== Amazon =====================

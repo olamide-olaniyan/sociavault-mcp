@@ -1643,6 +1643,41 @@ export const endpoints: EndpointDef[] = [
       cursor: cursor("Send the 'cursor' from the previous response, unchanged, with the same url, for the next page. Leave it out for the first page."),
     },
   },
+  // ===================== Gab =====================
+  {
+    name: "gab_post",
+    title: "Gab post",
+    description: "Get one public Gab post: its text (HTML), author, replies, reposts, likes, quotes and media links. For a repost, the original post comes in 'reblog'.",
+    path: "/v1/scrape/gab/post",
+    params: { url: str("Post URL, like 'https://gab.com/OrganicREV/posts/117869779357979248', or the post's id.", true) },
+  },
+  {
+    name: "gab_profile",
+    title: "Gab profile",
+    description: "Get a public Gab account: id, username and display name, bio (HTML), avatar, header, join date, verified badge, and follower, following and post counts.",
+    path: "/v1/scrape/gab/profile",
+    params: { url: str("Profile URL, like 'https://gab.com/OrganicREV', or the username in it.", true) },
+  },
+  {
+    name: "gab_search",
+    title: "Gab search",
+    description: "Search Gab's public posts by keyword, 25 a page. Paginate with cursor. An empty page still costs 1 credit.",
+    path: "/v1/scrape/gab/search",
+    params: {
+      query: str("Keyword or phrase to search for, like 'gardening', up to 250 characters.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, with the same query, for the next page. Leave it out for the first page."),
+    },
+  },
+  {
+    name: "gab_user_posts",
+    title: "Gab user posts",
+    description: "List a Gab account's public posts and reposts, newest first, 20 a page. Paginate with cursor. Gab shows recent posts only, so a timeline can end early, and an empty page still costs 1 credit.",
+    path: "/v1/scrape/gab/user/posts",
+    params: {
+      url: str("Profile URL, like 'https://gab.com/OrganicREV', or the username in it.", true),
+      cursor: cursor("Send the 'cursor' from the previous response, unchanged, with the same url, for the next page. Leave it out for the first page."),
+    },
+  },
   // ===================== Truth Social =====================
   {
     name: "truthsocial_profile",

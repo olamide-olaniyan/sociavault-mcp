@@ -6,7 +6,7 @@ import { z, ZodTypeAny } from "zod";
 import { SociaVaultClient, SociaVaultError } from "./client.js";
 import { endpoints, ParamDef } from "./endpoints.js";
 
-const VERSION = "2.7.0";
+const VERSION = "2.8.0";
 
 const apiKey = process.env.SOCIAVAULT_API_KEY;
 if (!apiKey) {

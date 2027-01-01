@@ -1018,13 +1018,13 @@ export const endpoints: EndpointDef[] = [
   {
     name: "reddit_subreddit_search",
     title: "Search within a subreddit",
-    description: "Search posts within a specific subreddit.",
+    description: "Search posts or comments within a specific subreddit. Paginate with cursor.",
     path: "/v1/scrape/reddit/subreddit/search",
     params: {
       subreddit: str("Subreddit name without r/.", true),
-      query: str("Search text."),
-      filter: str("posts, comments or media."),
-      sort: str("Sort order, e.g. 'relevance', 'new', 'top'."),
+      query: str("Search text (needed for comments)."),
+      filter: str("posts (the default) or comments."),
+      sort: str("Sort order: relevance, hot, top, new or comments for posts; relevance, new or top for comments."),
       timeframe: str("Timeframe, e.g. 'day', 'week', 'month', 'year', 'all'."),
       cursor: cursor(),
     },

@@ -18,7 +18,7 @@
 import { endpoints, type ParamDef } from "../../src/endpoints";
 import { callSociaVault, SociaVaultError } from "./client";
 
-const VERSION = "2.10.0";
+const VERSION = "2.10.1";
 const DEFAULT_BASE_URL = "https://api.sociavault.com";
 const DEFAULT_PROTOCOL_VERSION = "2025-06-18";
 const SUPPORTED_PROTOCOL_VERSIONS = new Set([

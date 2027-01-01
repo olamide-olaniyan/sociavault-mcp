@@ -1009,8 +1009,8 @@ export const endpoints: EndpointDef[] = [
     path: "/v1/scrape/reddit/subreddit",
     params: {
       subreddit: str("Subreddit name without r/.", true),
-      timeframe: str("Timeframe for 'top', e.g. 'day', 'week', 'month', 'year', 'all'."),
-      sort: str("Sort order, e.g. 'hot', 'new', 'top', 'rising'."),
+      timeframe: str("Timeframe for 'top': hour, day, week, month, year or all."),
+      sort: str("Sort order: best, hot, new, top or rising. Without one, hot."),
       after: str("Pagination token from a previous response."),
       trim: trim(),
     },
@@ -1023,7 +1023,7 @@ export const endpoints: EndpointDef[] = [
     params: {
       subreddit: str("Subreddit name without r/.", true),
       query: str("Search text."),
-      filter: str("Optional filter."),
+      filter: str("posts, comments or media."),
       sort: str("Sort order, e.g. 'relevance', 'new', 'top'."),
       timeframe: str("Timeframe, e.g. 'day', 'week', 'month', 'year', 'all'."),
       cursor: cursor(),
@@ -1032,9 +1032,21 @@ export const endpoints: EndpointDef[] = [
   {
     name: "reddit_post_comments",
     title: "Reddit post comments",
-    description: "Get comments on a Reddit post by URL. Paginate with cursor.",
+    description: "Get comments on a Reddit post by URL, replies included. Paginate with cursor.",
     path: "/v1/scrape/reddit/post/comments",
-    params: { url: str("Full Reddit post URL.", true), cursor: cursor(), trim: trim() },
+    params: {
+      url: str("Full Reddit post URL.", true),
+      sort: str("Comment order: best, top, new, old, controversial or qa."),
+      cursor: cursor(),
+      trim: trim(),
+    },
+  },
+  {
+    name: "reddit_post",
+    title: "Reddit post",
+    description: "Get one Reddit post without its comments: title, text, author, score, comment count, flair and images.",
+    path: "/v1/scrape/reddit/post",
+    params: { url: str("Full Reddit post URL.", true) },
   },
   {
     name: "reddit_post_transcript",
@@ -1046,15 +1058,23 @@ export const endpoints: EndpointDef[] = [
   {
     name: "reddit_search",
     title: "Reddit search (site-wide)",
-    description: "Search Reddit across all subreddits by keyword.",
+    description: "Search Reddit across all subreddits by keyword, posts or comments.",
     path: "/v1/scrape/reddit/search",
     params: {
       query: str("Search text.", true),
-      sort: str("Sort order, e.g. 'relevance', 'hot', 'top', 'new', 'comments'."),
+      filter: str("posts (the default) or comments."),
+      sort: str("Sort order: relevance, new, top or comment_count (posts only)."),
       timeframe: str("Timeframe, e.g. 'day', 'week', 'month', 'year', 'all'."),
       after: str("Pagination token from a previous response."),
       trim: trim(),
     },
+  },
+  {
+    name: "reddit_profile",
+    title: "Reddit user profile",
+    description: "Get a Reddit user's profile: id, display name, bio, avatar, banner, account creation time and total karma.",
+    path: "/v1/scrape/reddit/profile",
+    params: { url: str("Reddit profile URL (https://www.reddit.com/user/<name>), a /u/ link or a username.", true) },
   },
 
   // ===================== Threads =====================

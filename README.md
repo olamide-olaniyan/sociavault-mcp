@@ -14,7 +14,7 @@ Ask in plain language, for example "pull the last 20 TikTok videos from @nasa an
 
 ## Highlights
 
-- **185 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
+- **187 tools**, one per endpoint, so the agent asks for exactly what it needs (`tiktok_profile`, `instagram_comments`, `youtube_video_transcript`) instead of scraping a page and guessing.
 - **Ad library coverage** for competitor research: TikTok, Meta (Facebook and Instagram), Google and LinkedIn.
 - **Zero install.** Runs through `npx`, nothing to install globally.
 - **Token-efficient.** Responses are trimmed by default to keep your context window lean.
@@ -172,7 +172,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 | Facebook Ad Library | 5 |
 | Facebook Marketplace | 3 |
 | Google (search and ad library) | 4 |
-| Reddit | 6 |
+| Reddit | 8 |
 | Threads | 5 |
 | Pinterest | 7 |
 | Twitch | 5 |
@@ -230,7 +230,7 @@ All tools are read-only. Most accept a `trim` flag (default `true`) that returns
 `google_ad_library_company_ads`, `google_ad_library_ad_details`, `google_ad_library_search_advertisers`, `google_search`
 
 ### Reddit
-`reddit_subreddit_details`, `reddit_subreddit`, `reddit_subreddit_search`, `reddit_post_comments`, `reddit_post_transcript`, `reddit_search`
+`reddit_subreddit_details`, `reddit_subreddit`, `reddit_subreddit_search`, `reddit_post_comments`, `reddit_post`, `reddit_post_transcript`, `reddit_search`, `reddit_profile`
 
 ### Threads
 `threads_profile`, `threads_user_posts`, `threads_post`, `threads_search`, `threads_search_users`
